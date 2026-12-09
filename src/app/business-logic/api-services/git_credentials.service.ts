@@ -46,7 +46,7 @@ export class ApiGitCredentialsService {
     }
 
     /**
-     * Delete the Git credential stored for a host and path prefix.
+     * Delete the company Git token created for a host and path prefix, and the assignments of it.
      */
     public git_credentialsDelete(request: GitCredentialsDeleteRequest, options?: ApiOptions): Observable<any> {
         return this.apiRequest.post<GitCredentialsDeleteResponse>(`${this.basePath}/v2.8/git_credentials.delete`,
@@ -74,7 +74,7 @@ export class ApiGitCredentialsService {
     }
 
     /**
-     * Store the Git credential for a host, or for a path prefix on it (replacing the one stored before). The secret is encrypted at rest and is never returned by any call. For a repository, the entry with the longest matching path prefix is used.
+     * Create a company Git token (username and secret) for a host, or for a path prefix on it, replacing the one stored before for the same host and path. The host and path only label what the token is for: nothing picks the token by them. Every user may then assign it to their own repositories, and it reads a repository only when it is assigned. The secret is encrypted at rest and is never returned by any call.
      */
     public git_credentialsSet(request: GitCredentialsSetRequest, options?: ApiOptions): Observable<any> {
         return this.apiRequest.post<GitCredentialsSetResponse>(`${this.basePath}/v2.8/git_credentials.set`,

@@ -24,7 +24,7 @@ const ACTION_VERSIONS = new Map<string, string | null>([
     ['access.unshare', '2.40'],
     ['audit.get_all', '2.8'],
     ['datachunks.commit', '2.8'],
-    ['datachunks.dataset_credentials', '2.40'],
+    ['datachunks.dataset_credentials', '2.41'],
     ['datachunks.delete', '2.8'],
     ['datachunks.prepare_download', '2.8'],
     ['datachunks.prepare_part', '2.8'],
