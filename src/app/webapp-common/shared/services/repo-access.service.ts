@@ -4,7 +4,8 @@ import {catchError, finalize, map, startWith, switchMap, takeUntil} from 'rxjs/o
 import {ApiRepositoriesService} from '~/business-logic/api-services/repositories.service';
 
 // How a project reads a repository (repositories.resolve / requirement). No secret is ever part of it. `ask`: the web app
-// warns before a dispatch, because nothing is assigned and the company's access does not reach the repository.
+// warns before a dispatch, because the repository is private (or unknown) and no credential reaches it. A public repository
+// never asks.
 export interface RepoAccess {
   repository: string;
   url: string;
@@ -12,13 +13,14 @@ export interface RepoAccess {
   id: string | null;
   project: string | null;
   project_name?: string | null;
-  state: 'assigned' | 'none_needed' | 'anonymous' | 'company' | 'unknown' | 'unreachable';
+  state: 'assigned' | 'none_needed' | 'anonymous' | 'unknown' | 'unreachable';
   // the name of the assigned credential; empty otherwise
   via: string;
   message: string;
   can_assign: boolean;
   ask: boolean;
-  // the read is a fallback the project should look at: the runner's own credential, or the company's
+  // the read is a fallback the project should look at: the runner's own credential was used (state assigned), or the assigned
+  // credential failed on a public repository (state anonymous); the message says which
   warning?: boolean;
   // requirement only: the tasks that use it, the credentials the caller may assign, and whether the host clones it anonymously
   tasks?: string[];

@@ -161,10 +161,16 @@ export function groupDatasetRuns(tasks: RawDatasetTask[]): DatasetGroup[] {
 }
 
 
-export function repoKey(address: string): string {
-  return (address ?? '').trim()
-    .replace(/^(https?:\/\/github\.com\/|git@github\.com:)/i, '')
-    .replace(/\/+$/, '').replace(/\.git$/, '').toLowerCase();
+// One key for the https, ssh and scp forms of a repository address on any host: lower case, without scheme, user, port,
+// ".git" and trailing slashes ("host/owner/name"). Both sides of a comparison go through it.
+export function repoAddressKey(address: string): string {
+  let value = (address ?? '').trim().toLowerCase();
+  const scp = /^(?:[^@/\s]+@)?([^:/\s]+):(?!\/\/)(.+)$/.exec(value);
+  value = scp ? `${scp[1]}/${scp[2].replace(/^\/+/, '')}` : value
+    .replace(/^[a-z+]+:\/\//, '')
+    .replace(/^[^@/]*@/, '')
+    .replace(/^([^/:]+):\d+\//, '$1/');
+  return value.replace(/\/+$/, '').replace(/\.git$/, '').replace(/\/+$/, '');
 }
 
 // The registry entries that no run has used yet. A dataset of ours is used when a run read its repository; a public

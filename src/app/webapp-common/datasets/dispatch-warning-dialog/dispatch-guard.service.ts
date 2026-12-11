@@ -5,8 +5,8 @@ import {map, switchMap} from 'rxjs/operators';
 import {RepoAccessService} from '@common/shared/services/repo-access.service';
 import {DispatchWarningDialogComponent} from './dispatch-warning-dialog.component';
 
-// Asked before tasks are dispatched: whether any task's repository has no credential assigned and is not reached by the
-// company's access. When one has, the warning dialog decides; otherwise the dispatch goes on without a word.
+// Asked before tasks are dispatched: whether any task's repository is private (or unknown) and no assigned credential reaches
+// it. When one is, the warning dialog decides; otherwise the dispatch goes on without a word (a public repository never asks).
 @Injectable({providedIn: 'root'})
 export class DispatchGuardService {
   private repoAccess = inject(RepoAccessService);

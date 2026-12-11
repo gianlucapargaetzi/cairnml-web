@@ -11,9 +11,8 @@ export type RepoRole = 'code' | 'dataset' | 'registry';
 export const REPO_ROLE_LABELS: Record<RepoRole, string> = {code: 'Code', dataset: 'Dataset', registry: 'Registry'};
 
 // How a repository is read for the signed-in user: with a credential assigned, with "None needed", without a credential because
-// the host allows it (anonymous), through the company's access (company, with a warning: assigning a credential is
-// recommended), or not at all (unreachable). unknown: the host could not be asked.
-export type ReadState = 'assigned' | 'none_needed' | 'anonymous' | 'company' | 'unknown' | 'unreachable';
+// the repository is public (anonymous), or not at all (unreachable). unknown: the host could not be asked.
+export type ReadState = 'assigned' | 'none_needed' | 'anonymous' | 'unknown' | 'unreachable';
 
 // One assignment: how one user reads the repository. The signed-in user's own can be changed (can_edit); the others' are shown
 // read-only. used_in: the listed projects it reads for (as the project's owner, or as a fallback).
