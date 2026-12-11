@@ -19,7 +19,7 @@ export interface DevicesGitTokenResponse {
     url?: string;
     token?: string;
     /**
-     * Empty for a stored Git credential, which does not expire
+     * Empty for an assigned Git token, which does not expire
      */
     expires_at?: string;
     username?: string;

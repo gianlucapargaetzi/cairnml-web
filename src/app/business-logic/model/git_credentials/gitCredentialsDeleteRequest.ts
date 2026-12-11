@@ -13,7 +13,7 @@
 
 
 /**
- * Delete the Git credential stored for a host and path prefix.
+ * Delete the company Git token created for a host and path prefix, and the assignments of it.
  */
 export interface GitCredentialsDeleteRequest {
     host: string;

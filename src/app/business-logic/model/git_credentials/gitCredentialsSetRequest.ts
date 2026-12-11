@@ -13,7 +13,7 @@
 
 
 /**
- * Store the Git credential for a host, or for a path prefix on it (replacing the one stored before). The secret is encrypted at rest and is never returned by any call. For a repository, the entry with the longest matching path prefix is used.
+ * Create a company Git token (username and secret) for a host, or for a path prefix on it, replacing the one stored before for the same host and path. The host and path only label what the token is for: nothing picks the token by them. Every user may then assign it to their own repositories, and it reads a repository only when it is assigned. The secret is encrypted at rest and is never returned by any call.
  */
 export interface GitCredentialsSetRequest {
     host: string;
