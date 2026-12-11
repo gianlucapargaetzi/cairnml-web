@@ -11,7 +11,7 @@ import {TooltipDirective} from '@common/shared/ui-components/indicators/tooltip/
 import {RepoAccess, RepoAccessService} from '@common/shared/services/repo-access.service';
 import {assignCredentials} from '../dataset-credential-dialog/assign-credentials';
 import {RepositoriesService} from './repositories.service';
-import {datasetsOfHyperparams, RawDatasetTask} from './dataset-git.model';
+import {datasetsOfHyperparams, RawDatasetTask, repoAddressKey} from './dataset-git.model';
 
 // The datasets a task used, from the Datasets parameters it recorded, under the source code on the Execution tab. Each one
 // links to its entry on the Datasets page and shows how the task's project reads its repository, with the assignment of a
@@ -40,11 +40,11 @@ export class TaskDatasetsComponent {
     stream: ({params}) => params.task && params.count ? this.repoAccess.requirement([params.task]) : of([] as RepoAccess[]),
   });
 
-  // the access row of a dataset repository: the rows are keyed by the https address, in lower case
+  // the access row of a dataset repository: the same key (host, owner, name) for the address and for the row's url
   protected accessOf(repo: string): RepoAccess | null {
-    const wanted = repo.toLowerCase().replace(/^https?:\/\//, '').replace(/\.git$/, '').replace(/^github\.com\//, '');
+    const wanted = repoAddressKey(repo);
     return (this.rows.hasValue() ? (this.rows.value() ?? []) : []).find(row => (row.kinds ?? []).includes('dataset') &&
-      row.url.toLowerCase().replace(/^https?:\/\//, '').replace(/^github\.com\//, '') === wanted) ?? null;
+      repoAddressKey(row.url) === wanted) ?? null;
   }
 
   protected assign(row: RepoAccess): void {

@@ -27,7 +27,8 @@
     color: var(--color-failed);
   }
 
-  // read through the company's access without an assignment: the warning colour, with the icon and the words
+  // a read the project should look at (the runner's credential was used, or the assigned one failed on a public repository):
+  // the warning colour, with the alert icon and the server's message
   &.warned {
     color: var(--color-warning);
   }

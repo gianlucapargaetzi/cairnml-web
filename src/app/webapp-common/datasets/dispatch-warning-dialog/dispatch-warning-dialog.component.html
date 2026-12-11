@@ -27,15 +27,10 @@
       </div>
     }
   </div>
-  @if (canRunAnyway() && hasPublic()) {
-    <mat-checkbox class="dont-ask" [(ngModel)]="dontAskAgain" data-id="dontAskAgain">
-      <span class="chkbx-label">Don't ask again: mark these as None needed</span>
-    </mat-checkbox>
-  }
   <div class="actions">
     <button mat-stroked-button type="button" [mat-dialog-close]="false" data-id="CancelButton">Cancel</button>
     @if (canRunAnyway()) {
-      <button mat-flat-button type="button" [disabled]="saving()" (click)="run()" data-id="RunAnywayButton">Run anyway</button>
+      <button mat-flat-button type="button" (click)="run()" data-id="RunAnywayButton">Run anyway</button>
     }
   </div>
 </sm-dialog-template>
