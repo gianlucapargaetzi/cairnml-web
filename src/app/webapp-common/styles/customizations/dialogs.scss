@@ -15,7 +15,9 @@ html.cdk-global-scrollblock {
 
 .mat-mdc-dialog-panel {
   --mat-dialog-container-max-width: 100%;
-  --mat-dialog-container-min-width: 430px;
+  // never wider than the screen: Material only narrows the maximum on a phone, so a fixed minimum of 430px
+  // would still push the panel (and its close button) off a 390px screen
+  --mat-dialog-container-min-width: min(430px, calc(100vw - 32px));
   --mat-dialog-actions-alignment: center;
 
   // Dialog sizes (Use with panelClass config property)
